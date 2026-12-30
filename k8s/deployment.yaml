@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: demo-app
+  template:
+    metadata:
+      labels:
+        app: demo-app
+    spec:
+      containers:
+        - name: demo-app
+          # The pipeline will replace this placeholder
+          image: DOCKER_USERNAME_PLACEHOLDER/demo-app:latest
+          ports:
+            - containerPort: 8080
